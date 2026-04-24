@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chhattisgarhi Food Recipe</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f5f5f5;
+color:#222;
+}
+
+header{
+background:#fff;
+padding:20px 10px;
+text-align:center;
+}
+
+header h1{
+color:#008c3a;
+font-size:42px;
+}
+
+header h2{
+color:#d10000;
+font-size:28px;
+margin-bottom:10px;
+}
+
+header p{
+color:#555;
+font-size:14px;
+}
+
+nav{
+background:#4f8fc9;
+}
+
+nav ul{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+list-style:none;
+}
+
+nav ul li a{
+display:block;
+padding:15px 20px;
+color:#fff;
+text-decoration:none;
+font-size:20px;
+}
+
+nav ul li a:hover{
+background:#2e6fa7;
+}
+
+.search-box{
+display:flex;
+justify-content:center;
+padding:15px;
+background:#fff;
+}
+
+.search-box input{
+width:320px;
+max-width:80%;
+padding:10px;
+border:2px solid #ffc400;
+border-radius:4px 0 0 4px;
+outline:none;
+}
+
+.search-box button{
+padding:10px 15px;
+border:none;
+background:#ffc400;
+cursor:pointer;
+font-size:18px;
+border-radius:0 4px 4px 0;
+}
+
+.container{
+display:grid;
+grid-template-columns:250px 1fr;
+gap:20px;
+padding:20px;
+}
+
+.sidebar{
+background:#fff;
+padding:15px;
+border-radius:8px;
+}
+
+.sidebar h3{
+margin-bottom:15px;
+color:#d10000;
+text-align:center;
+}
+
+.sidebar .box{
+background:#f0f0f0;
+margin-bottom:15px;
+padding:20px;
+text-align:center;
+border-radius:8px;
+font-weight:bold;
+}
+
+.content{
+background:#fff;
+padding:20px;
+border-radius:8px;
+}
+
+.recipe-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:#fafafa;
+border-radius:8px;
+overflow:hidden;
+box-shadow:0 2px 8px rgba(0,0,0,0.08);
+padding-bottom:15px;
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card h4{
+padding:10px;
+text-align:center;
+}
+
+.card p{
+padding:0 10px 10px;
+font-size:14px;
+}
+
+.price{
+text-align:center;
+font-size:22px;
+color:#d10000;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.card button{
+display:block;
+margin:auto;
+padding:10px 18px;
+border:none;
+background:#008c3a;
+color:#fff;
+border-radius:5px;
+cursor:pointer;
+}
+
+.card button:hover{
+background:#006b2d;
+}
+
+/* ORDER FORM */
+.order-section{
+margin-top:35px;
+background:#f8f8f8;
+padding:25px;
+border-radius:10px;
+}
+
+.order-section h2{
+color:#d10000;
+margin-bottom:15px;
+text-align:center;
+}
+
+.form-group{
+margin-bottom:15px;
+}
+
+.form-group label{
+display:block;
+margin-bottom:6px;
+font-weight:bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.form-group textarea{
+resize:vertical;
+height:90px;
+}
+
+.order-btn{
+width:100%;
+padding:12px;
+font-size:18px;
+border:none;
+background:#4f8fc9;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.order-btn:hover{
+background:#2e6fa7;
+}
+
+#result{
+margin-top:15px;
+padding:12px;
+background:#e8ffe8;
+display:none;
+border-radius:5px;
+font-weight:bold;
+}
+
+footer{
+background:#222;
+color:#fff;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+
+@media(max-width:900px){
+.container{
+grid-template-columns:1fr;
+}
+}
+
+@media(max-width:600px){
+header h1{
+font-size:30px;
+}
+header h2{
+font-size:22px;
+}
+nav ul li a{
+font-size:16px;
+padding:12px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>छत्तीसगढ़ी पकवान , खाइये और बनाइये</h2>
+<h1>Chhattisgarhi Food Recipe</h1>
+<p>Discover Traditional Chhattisgarh Taste</p>
+</header>
+
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About CG</a></li>
+<li><a href="#">Food Recipe</a></li>
+<li><a href="#">Add Recipe</a></li>
+<li><a href="#">Login</a></li>
+<li><a href="#">Contact</a></li>
+<li><a href="#order">Order</a></li>
+</ul>
+</nav>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search your food...">
+<button onclick="searchFood()">🔍</button>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+<h3>Services</h3>
+<div class="box">📩 Send Recipe</div>
+<div class="box">🎬 Video Gallery</div>
+<div class="box">⭐ Review Us</div>
+<div class="box">🥗 Healthy Tips</div>
+</div>
+
+<div class="content">
+
+<div class="recipe-grid" id="recipeGrid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d">
+<h4>Aamat</h4>
+<p>Traditional curry made with mixed vegetables.</p>
+<div class="price">₹120</div>
+<button onclick="selectFood('Aamat')">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554">
+<h4>Bafauri</h4>
+<p>Healthy steamed snack made from chana dal.</p>
+<div class="price">₹80</div>
+<button onclick="selectFood('Bafauri')">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950">
+<h4>Bhajiya</h4>
+<p>Crispy pakoda loved during rainy season.</p>
+<div class="price">₹90</div>
+<button onclick="selectFood('Bhajiya')">Order Now</button>
+</div>
+
+</div>
+
+<!-- ORDER FORM -->
+<div class="order-section" id="order">
+<h2>Food Order Form</h2>
+
+<div class="form-group">
+<label>Customer Name</label>
+<input type="text" id="name">
+</div>
+
+<div class="form-group">
+<label>Mobile Number</label>
+<input type="text" id="mobile">
+</div>
+
+<div class="form-group">
+<label>Select Food</label>
+<select id="food">
+<option value="">Choose Food</option>
+<option>Aamat</option>
+<option>Bafauri</option>
+<option>Bhajiya</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Delivery Address</label>
+<textarea id="address"></textarea>
+</div>
+
+<button class="order-btn" onclick="placeOrder()">Place Order</button>
+
+<div id="result"></div>
+
+</div>
+
+</div>
+</div>
+
+<footer>
+© 2026 Chhattisgarhi Food Recipe | Designed by Harish Sahu
+</footer>
+
+<script>
+function searchFood(){
+let input=document.getElementById("searchInput").value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+let title=card.querySelector("h4").innerText.toLowerCase();
+card.style.display=title.includes(input) ? "block" : "none";
+});
+}
+
+function selectFood(item){
+document.getElementById("food").value=item;
+document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+
+function placeOrder(){
+let name=document.getElementById("name").value;
+let mobile=document.getElementById("mobile").value;
+let food=document.getElementById("food").value;
+let address=document.getElementById("address").value;
+let result=document.getElementById("result");
+
+if(name=="" || mobile=="" || food=="" || address==""){
+alert("Please fill all details");
+return;
+}
+
+result.style.display="block";
+result.innerHTML="Thank You <b>"+name+
+"</b>! Your order for <b>"+food+
+"</b> has been placed.<br>Delivery will be sent to:<br>"+address+
+"<br>Mobile: "+mobile;
+}
+</script>
+
+</body>
+</html>

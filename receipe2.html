@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Recipe</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+}
+
+/* ===== HEADER ===== */
+header{
+    background:#fff;
+    padding:20px 10px;
+    text-align:center;
+}
+
+header h1{
+    color:#008c3a;
+    font-size:42px;
+}
+
+header h2{
+    color:#d10000;
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#555;
+    font-size:14px;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    background:#4f8fc9;
+}
+
+nav ul{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    list-style:none;
+}
+
+nav ul li a{
+    display:block;
+    padding:15px 20px;
+    color:#fff;
+    text-decoration:none;
+    font-size:20px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    background:#2e6fa7;
+}
+
+/* ===== SEARCH BAR ===== */
+.search-box{
+    display:flex;
+    justify-content:center;
+    padding:15px;
+    background:#fff;
+}
+
+.search-box input{
+    width:320px;
+    max-width:80%;
+    padding:10px;
+    border:2px solid #ffc400;
+    border-radius:4px 0 0 4px;
+    outline:none;
+}
+
+.search-box button{
+    padding:10px 15px;
+    border:none;
+    background:#ffc400;
+    cursor:pointer;
+    font-size:18px;
+    border-radius:0 4px 4px 0;
+}
+
+/* ===== MAIN SECTION ===== */
+.container{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:20px;
+    padding:20px;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    background:#fff;
+    padding:15px;
+    border-radius:8px;
+}
+
+.sidebar h3{
+    margin-bottom:15px;
+    color:#d10000;
+    text-align:center;
+}
+
+.sidebar .box{
+    background:#f0f0f0;
+    margin-bottom:15px;
+    padding:20px;
+    text-align:center;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.sidebar .box a{
+    text-decoration:none;
+    color:#222;
+}
+
+/* ===== CONTENT ===== */
+.content{
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+}
+
+.recipe-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fafafa;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h4{
+    padding:10px;
+    text-align:center;
+    color:#333;
+}
+
+.card p{
+    padding:0 10px 10px;
+    font-size:14px;
+    text-align:center;
+}
+
+.btn{
+    display:block;
+    margin:10px;
+    padding:10px;
+    text-align:center;
+    background:#4f8fc9;
+    color:#fff;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.btn:hover{
+    background:#2e6fa7;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#222;
+    color:#fff;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        order:2;
+    }
+
+    .content{
+        order:1;
+    }
+}
+
+@media(max-width:600px){
+    header h1{
+        font-size:30px;
+    }
+
+    header h2{
+        font-size:22px;
+    }
+
+    nav ul li a{
+        font-size:16px;
+        padding:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h2>छत्तीसगढ़ी पकवान , खाइये और बनाइये</h2>
+    <h1>Chhattisgarhi Food Recipe</h1>
+    <p>Discover Traditional Chhattisgarh Taste</p>
+</header>
+
+<!-- NAVBAR -->
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="aboutcg.html">About CG</a></li>
+<li><a href="recipe.html">Food Recipe</a></li>
+<li><a href="addnew.html">Add Recipe</a></li>
+<li><a href="admin.html">Login</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="foodorder2.html">Order</a></li>
+</ul>
+</nav>
+
+<!-- SEARCH -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search your food...">
+    <button onclick="searchFood()">🔍</button>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>Services</h3>
+
+    <div class="box"><a href="addnew.html">📩 Send Recipe</a></div>
+    <div class="box"><a href="video gallery.html">🎬 Video Gallery</a></div>
+    <div class="box"><a href="review.html">⭐ Review Us</a></div>
+    <div class="box"><a href="healthyfood.html">🥗 Healthy Tips</a></div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<div class="recipe-grid" id="recipeGrid">
+
+<div class="card">
+<img src="anarsha.png" alt="">
+<h4>Anarsha</h4>
+<p>Traditional sweet made from rice flour and jaggery.</p>
+<a href="Anarsha.html" class="btn">View Recipe</a>
+<a href="Anarsha(2).pdf" class="btn">Download PDF</a>
+</div>
+
+<div class="card">
+<img src="bohar_bhaji.png" alt="">
+<h4>Bohar Bhaji</h4>
+<p>Healthy leafy vegetable recipe of Chhattisgarh.</p>
+<a href="bohar_bhaji.html" class="btn">View Recipe</a>
+<a href="bohar_bhaji_recipe.pdf" class="btn">Download PDF</a>
+</div>
+
+<div class="card">
+<img src="chila.png" alt="">
+<h4>Chila</h4>
+<p>Soft rice chila served with chutney.</p>
+<a href="chila.html" class="btn">View Recipe</a>
+<a href="chila.pdf" class="btn">Download PDF</a>
+</div>
+
+<div class="card">
+<img src="fara.png" alt="">
+<h4>Fara</h4>
+<p>Steamed rice dumpling healthy snack.</p>
+<a href="fara.html" class="btn">View Recipe</a>
+<a href="chawal_fara_recipe.pdf" class="btn">Download PDF</a>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+© 2026 Chhattisgarhi Food Recipe | Designed by Harish Sahu
+</footer>
+
+<script>
+function searchFood(){
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+        let title = card.querySelector("h4").innerText.toLowerCase();
+
+        if(title.includes(input)){
+            card.style.display="block";
+        }else{
+            card.style.display="none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

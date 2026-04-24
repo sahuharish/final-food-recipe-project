@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Order Admin Panel</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f2f2f2;
+padding:20px;
+}
+
+.header{
+background:#008c3a;
+color:white;
+padding:18px;
+text-align:center;
+font-size:30px;
+font-weight:bold;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.login-box,
+.admin-panel{
+max-width:900px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.login-box{
+max-width:400px;
+}
+
+h2{
+margin-bottom:15px;
+text-align:center;
+color:#4f8fc9;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#4f8fc9;
+color:white;
+border:none;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#2e6fa7;
+}
+
+.error{
+color:red;
+text-align:center;
+margin-top:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ccc;
+text-align:center;
+font-size:14px;
+}
+
+th{
+background:#4f8fc9;
+color:white;
+}
+
+.delete{
+background:red;
+padding:6px 10px;
+border:none;
+border-radius:4px;
+cursor:pointer;
+color:white;
+}
+
+.logout{
+background:#222;
+margin-top:15px;
+}
+
+.admin-panel{
+display:none;
+}
+
+@media(max-width:768px){
+table{
+display:block;
+overflow-x:auto;
+white-space:nowrap;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Food Order Admin Panel</div>
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+<h2>Admin Login</h2>
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="login()">Login</button>
+
+<div class="error" id="error"></div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+
+<h2>All Orders</h2>
+
+<table id="orderTable">
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Mobile</th>
+<th>Food</th>
+<th>Address</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+const adminPassword = "12345"; // Change Password Here
+
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+function login(){
+let pass = document.getElementById("password").value;
+
+if(pass === adminPassword){
+document.getElementById("loginBox").style.display = "none";
+document.getElementById("adminPanel").style.display = "block";
+showOrders();
+}else{
+document.getElementById("error").innerText = "Wrong Password!";
+}
+}
+
+function logout(){
+document.getElementById("adminPanel").style.display = "none";
+document.getElementById("loginBox").style.display = "block";
+document.getElementById("password").value = "";
+}
+
+function showOrders(){
+let tbody = document.querySelector("#orderTable tbody");
+tbody.innerHTML = "";
+
+if(orders.length === 0){
+tbody.innerHTML = "<tr><td colspan='7'>No Orders Found</td></tr>";
+return;
+}
+
+orders.forEach((order,index)=>{
+
+tbody.innerHTML += `
+<tr>
+<td>${order.id}</td>
+<td>${order.name}</td>
+<td>${order.mobile}</td>
+<td>${order.food}</td>
+<td>${order.address}</td>
+<td>
+<select onchange="updateStatus(${index}, this.value)">
+<option ${order.status=="Pending"?"selected":""}>Pending</option>
+<option ${order.status=="Cooking"?"selected":""}>Cooking</option>
+<option ${order.status=="Delivered"?"selected":""}>Delivered</option>
+</select>
+</td>
+<td>
+<button class="delete" onclick="deleteOrder(${index})">Delete</button>
+</td>
+</tr>
+`;
+
+});
+}
+
+function deleteOrder(index){
+orders.splice(index,1);
+localStorage.setItem("orders", JSON.stringify(orders));
+showOrders();
+}
+
+function updateStatus(index,status){
+orders[index].status = status;
+localStorage.setItem("orders", JSON.stringify(orders));
+}
+
+</script>
+
+</body>
+</html>
